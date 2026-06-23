@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzería Bella Napoli - La Mejor Pizza de la Ciudad</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pizza-red': '#ce3030ff',
+                        'pizza-red-dark': '#8E0000',
+                        'pizza-yellow': '#F9A825',
+                        'pizza-orange': '#EF6C00',
+                        'pizza-cream': '#FFF8E1',
+                        'pizza-brown': '#4E342E',
+                        'pizza-brown-light': '#6D4C41',
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-pizza-cream text-pizza-brown">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-pizza-red rounded-full flex items-center justify-center group-hover:bg-pizza-yellow transition-colors duration-300">
+                        <span class="text-2xl">🍕</span>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl font-bold text-white leading-tight">Bella Napoli</h1>
+                        <p class="text-xs text-pizza-yellow tracking-widest uppercase">Pizzería Artesanal</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="nav-link text-white hover:text-pizza-yellow transition-colors duration-300 font-medium text-sm tracking-wide">Inicio</a>
+                    <a href="#menu" class="nav-link text-white hover:text-pizza-yellow transition-colors duration-300 font-medium text-sm tracking-wide">Menú</a>
+                    <a href="#nosotros" class="nav-link text-white hover:text-pizza-yellow transition-colors duration-300 font-medium text-sm tracking-wide">Nosotros</a>
+                    <a href="#resenas" class="nav-link text-white hover:text-pizza-yellow transition-colors duration-300 font-medium text-sm tracking-wide">Reseñas</a>
+                    <a href="#contacto" class="nav-link text-white hover:text-pizza-yellow transition-colors duration-300 font-medium text-sm tracking-wide">Contacto</a>
+                    <button id="cartBtn" class="relative bg-pizza-yellow text-pizza-brown px-5 py-2.5 rounded-full font-semibold hover:bg-white transition-all duration-300 flex items-center gap-2 shadow-lg">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Pedido</span>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-pizza-red text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-white hover:text-pizza-yellow transition-colors">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-pizza-brown/95 nav-blur border-t border-white/10">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#inicio" class="block text-white hover:text-pizza-yellow py-2 font-medium transition-colors">Inicio</a>
+                <a href="#menu" class="block text-white hover:text-pizza-yellow py-2 font-medium transition-colors">Menú</a>
+                <a href="#nosotros" class="block text-white hover:text-pizza-yellow py-2 font-medium transition-colors">Nosotros</a>
+                <a href="#resenas" class="block text-white hover:text-pizza-yellow py-2 font-medium transition-colors">Reseñas</a>
+                <a href="#contacto" class="block text-white hover:text-pizza-yellow py-2 font-medium transition-colors">Contacto</a>
+                <button class="w-full bg-pizza-yellow text-pizza-brown px-5 py-3 rounded-full font-semibold hover:bg-white transition-all mt-2">
+                    🛒 Hacer Pedido
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="http://static.photos/food/1200x630/42" alt="Pizza background" class="w-full h-full object-cover">
+        </div>
+        <div class="hero-overlay absolute inset-0"></div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-32 right-10 text-6xl opacity-20 float-animation hidden lg:block">🍕</div>
+        <div class="absolute bottom-32 left-10 text-5xl opacity-15 float-animation hidden lg:block" style="animation-delay: 2s;">🧀</div>
+        <div class="absolute top-1/2 right-1/4 text-4xl opacity-10 spin-slow hidden lg:block">🍅</div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-pizza-red/80 text-white px-4 py-2 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
+                    <span class="w-2 h-2 bg-pizza-yellow rounded-full animate-pulse"></span>
+                    Abierto ahora · Delivery disponible
+                </div>
+                <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-tight mb-6 text-shadow">
+                    La Pizza <br>
+                    <span class="text-pizza-yellow">Perfecta</span> <br>
+                    Existe
+                </h1>
+                <p class="text-lg sm:text-xl text-white/80 mb-10 max-w-xl leading-relaxed">
+                    Masa artesanal fermentada 72 horas, ingredientes frescos importados de Italia y el horno de leña que hace la diferencia. 
+                    <strong class="text-pizza-yellow">¡Bienvenidos a Bella Napoli!</strong>
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#menu" class="bg-pizza-yellow text-pizza-brown px-8 py-4 rounded-full font-bold text-lg hover:bg-white transition-all duration-300 shadow-xl hover:shadow-2xl flex items-center justify-center gap-2 pulse-glow">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        Ver Menú
+                    </a>
+                    <a href="#contacto" class="border-2 border-white/40 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all duration-300 backdrop-blur-sm flex items-center justify-center gap-2">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                        Reservar Mesa
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 mt-16 max-w-md">
+                    <div class="text-center">
+                        <p class="font-display text-3xl font-bold text-pizza-yellow">15+</p>
+                        <p class="text-white/60 text-sm mt-1">Años</p>
+                    </div>
+                    <div class="text-center border-x border-white/20">
+                        <p class="font-display text-3xl font-bold text-pizza-yellow">50K+</p>
+                        <p class="text-white/60 text-sm mt-1">Pizzas</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-display text-3xl font-bold text-pizza-yellow">4.9</p>
+                        <p class="text-white/60 text-sm mt-1">⭐ Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-white/60"></i>
+        </div>
+    </section>
+
+    <!-- Special Offers Banner -->
+    <section class="bg-gradient-to-r from-pizza-red via-pizza-orange to-pizza-yellow py-4 overflow-hidden">
+        <div class="flex animate-marquee whitespace-nowrap">
+            <div class="flex items-center gap-8 text-white font-semibold mx-8">
+                <span>🔥 2x1 en pizzas los martes</span>
+                <span>•</span>
+                <span>🚗 Envío gratis en pedidos +$25</span>
+                <span>•</span>
+                <span>🎉 15% descrito primera compra con código BELLA15</span>
+                <span>•</span>
+                <span>🍷 Happy Hour: 2 copas por $5 todos los jueves</span>
+                <span>•</span>
+                <span>🔥 2x1 en pizzas los martes</span>
+                <span>•</span>
+                <span>🚗 Envío gratis en pedidos +$25</span>
+                <span>•</span>
+                <span>🎉 15% descrito primera compra con código BELLA15</span>
+                <span>•</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 lg:py-28 bg-pizza-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16 fade-in">
+                <span class="text-pizza-red font-semibold tracking-widest uppercase text-sm">Nuestro Menú</span>
+                <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-pizza-brown mt-3">
+                    Pizzas <span class="text-pizza-red">Irresistibles</span>
+                </h2>
+                <p class="text-pizza-brown-light mt-4 max-w-2xl mx-auto text-lg">
+                    Cada pizza está hecha con masa fermentada 72 horas y horneada en nuestro horno de leña a 450°C
+                </p>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 fade-in">
+                <button onclick="filterMenu('all')" class="filter-btn active bg-pizza-red text-white px-6 py-2.5 rounded-full font-medium transition-all duration-300 hover:bg-pizza-red-dark">Todas</button>
+                <button onclick="filterMenu('clasica')" class="filter-btn bg-white text-pizza-brown px-6 py-2.5 rounded-full font-medium transition-all duration-300 hover:bg-pizza-red hover:text-white shadow-sm">Clásicas</button>
+                <button onclick="filterMenu('especial')" class="filter-btn bg-white text-pizza-brown px-6 py-2.5 rounded-full font-medium transition-all duration-300 hover:bg-pizza-red hover:text-white shadow-sm">Especiales</button>
+                <button onclick="filterMenu('vegana')" class="filter-btn bg-white text-pizza-brown px-6 py-2.5 rounded-full font-medium transition-all duration-300 hover:bg-pizza-red hover:text-white shadow-sm">Veganas</button>
+                <button onclick="filterMenu('dulce')" class="filter-btn bg-white text-pizza-brown px-6 py-2.5 rounded-full font-medium transition-all duration-300 hover:bg-pizza-red hover:text-white shadow-sm">Dulces</button>
+            </div>
+
+            <!-- Pizza Grid -->
+            <div id="pizzaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Pizzas will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="relative py-20 lg:py-28 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="http://static.photos/restaurant/1200x630/15" alt="Restaurant interior" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-pizza-brown/95 to-pizza-brown/80"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="fade-in">
+                    <span class="text-pizza-yellow font-semibold tracking-widest uppercase text-sm">Nuestra Historia</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white mt-3 mb-6">
+                        Tradición Italiana, <span class="text-pizza-yellow">Corazón Napolitano</span>
+                    </h2>
+                    <p class="text-white/70 text-lg leading-relaxed mb-6">
+                        En 2009, el maestro pizzero <strong class="text-pizza-yellow">Giovanni Rossi</strong> llegó de Nápoles con un sueño: compartir la auténtica pizza italiana con el mundo. Con recetas transmitidas por tres generaciones y una pasión inquebrantable, fundó Bella Napoli.
+                    </p>
+                    <p class="text-white/70 text-lg leading-relaxed mb-8">
+                        Hoy, cada pizza que sale de nuestro horno de leña cuenta una historia. Nuestra masa se fermenta durante 72 horas para lograr esa textura aireada y crujiente que nos caracteriza. Solo usamos ingredientes importados directamente de Italia.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-pizza-yellow/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="flame" class="w-5 h-5 text-pizza-yellow"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">Horno de Leña</h4>
+                                <p class="text-white/50 text-sm">450°C de puro sabor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-pizza-yellow/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-pizza-yellow"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">72h Fermentación</h4>
+                                <p class="text-white/50 text-sm">Masa perfecta</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-pizza-yellow/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="leaf" class="w-5 h-5 text-pizza-yellow"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">Ingredientes Frescos</h4>
+                                <p class="text-white/50 text-sm">De Italia a tu mesa</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-pizza-yellow/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="award" class="w-5 h-5 text-pizza-yellow"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">Premiados</h4>
+                                <p class="text-white/50 text-sm">Mejor pizza 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 fade-in">
+                    <div class="space-y-4">
+                        <img src="http://static.photos/food/320x240/10" alt="Pizza making" class="rounded-2xl shadow-2xl w-full object-cover h-48 sm:h-56 hover:scale-105 transition-transform duration-500">
+                        <img src="http://static.photos/food/320x240/25" alt="Pizza oven" class="rounded-2xl shadow-2xl w-full object-cover h-48 sm:h-64 hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <img src="http://static.photos/food/320x240/30" alt="Ingredients" class="rounded-2xl shadow-2xl w-full object-cover h-48 sm:h-64 hover:scale-105 transition-transform duration-500">
+                        <img src="http://static.photos/food/320x240/55" alt="Pizza served" class="rounded-2xl shadow-2xl w-full object-cover h-48 sm:h-56 hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="resenas" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-pizza-red font-semibold tracking-widest uppercase text-sm">Reseñas</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-pizza-brown mt-3">
+                    Lo Que Dicen <span class="text-pizza-red">Nuestros Clientes</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 fade-in">
+                <!-- Review 1 -->
+                <div class="bg-pizza-cream rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 relative">
+                    <div class="absolute -top-4 left-8 bg-pizza-red text-white w-8 h-8 rounded-full flex items-center justify-center">
+                        <i data-lucide="quote" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex text-pizza-yellow mb-4 mt-2">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                    <p class="text-pizza-brown/80 leading-relaxed mb-6">
+                        "La mejor pizza que he probado fuera de Italia. La masa tiene ese sabor auténtico y los ingredientes son increíblemente frescos. Ya somos clientes habituales."
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-pizza-brown/10 pt-4">
+                        <div class="w-12 h-12 bg-pizza-red/10 rounded-full flex items-center justify-center">
+                            <span class="text-lg">👩</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-pizza-brown">María García</p>
+                            <p class="text-sm text-pizza-brown-light">Cliente desde 2021</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-pizza-cream rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 relative">
+                    <div class="absolute -top-4 left-8 bg-pizza-red text-white w-8 h-8 rounded-full flex items-center justify-center">
+                        <i data-lucide="quote" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex text-pizza-yellow mb-4 mt-2">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                    <p class="text-pizza-brown/80 leading-relaxed mb-6">
+                        "El ambiente es increíble y la pizza Margherita es divina. Mi familia va cada viernes y siempre nos tratan como en casa. ¡5 estrellas merecidas!"
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-pizza-brown/10 pt-4">
+                        <div class="w-12 h-12 bg-pizza-orange/10 rounded-full flex items-center justify-center">
+                            <span class="text-lg">👨</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-pizza-brown">Carlos Mendoza</p>
+                            <p class="text-sm text-pizza-brown-light">Cliente desde 2020</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-pizza-cream rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 relative">
+                    <div class="absolute -top-4 left-8 bg-pizza-red text-white w-8 h-8 rounded-full flex items-center justify-center">
+                        <i data-lucide="quote" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex text-pizza-yellow mb-4 mt-2">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                    <p class="text-pizza-brown/80 leading-relaxed mb-6">
+                        "Soy vegana y las opciones que tienen son espectaculares. La pizza de verduras con queso vegano es una obra maestra. ¡Recomendadísima!"
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-pizza-brown/10 pt-4">
+                        <div class="w-12 h-12 bg-pizza-yellow/10 rounded-full flex items-center justify-center">
+                            <span class="text-lg">👩‍🦰</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-pizza-brown">Ana Rodríguez</p>
+                            <p class="text-sm text-pizza-brown-light">Cliente desde 2022</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-20 lg:py-28 bg-pizza-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-pizza-red font-semibold tracking-widest uppercase text-sm">Contacto</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-pizza-brown mt-3">
+                    Visítanos o <span class="text-pizza-red">Haz tu Pedido</span>
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 fade-in">
+                <!-- Contact Info Cards -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-pizza-red/10 rounded-xl flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-pizza-red"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-pizza-brown text-lg">Dirección</h3>
+                                <p class="text-pizza-brown-light">Calle Italia 123, Centro</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-pizza-yellow/10 rounded-xl flex items-center justify-center">
+                                <i data-lucide="clock" class="w-6 h-6 text-pizza-orange"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-pizza-brown text-lg">Horario</h3>
+                                <p class="text-pizza-brown-light">Lun-Dom: 12:00 - 23:00</p>
+                                <p class="text-pizza-brown-light text-sm">Viernes/Sábado hasta 00:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-pizza-orange/10 rounded-xl flex items-center justify-center">
+                                <i data-lucide="phone" class="w-6 h-6 text-pizza-red"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-pizza-brown text-lg">Teléfono</h3>
+                                <p class="text-pizza-brown-light">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-pizza-red/10 rounded-xl flex items-center justify-center">
+                                <i data-lucide="mail" class="w-6 h-6 text-pizza-red"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-pizza-brown text-lg">Email</h3>
+                                <p class="text-pizza-brown-light">hola@bellanapoli.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-2 bg-white rounded-3xl p-8 shadow-lg">
+                    <h3 class="font-display text-2xl font-bold text-pizza-brown mb-2">Reserva tu Mesa</h3>
+                    <p class="text-pizza-brown-light mb-8">Completa el formulario y nos pondremos en contacto contigo</p>
+                    
+                    <form id="reservationForm" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-pizza-brown mb-2">Nombre Completo</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pizza-red focus:ring-2 focus:ring-pizza-red/20 outline-none transition-all" placeholder="Tu nombre">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-pizza-brown mb-2">Teléfono</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pizza-red focus:ring-2 focus:ring-pizza-red/20 outline-none transition-all" placeholder="+1 (555) 000-0000">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-pizza-brown mb-2">Fecha</label>
+                                <input type="date" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pizza-red focus:ring-2 focus:ring-pizza-red/20 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-pizza-brown mb-2">Hora</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pizza-red focus:ring-2 focus:ring-pizza-red/20 outline-none transition-all bg-white">
+                                    <option value="">Seleccionar hora</option>
+                                    <option>12:00</option>
+                                    <option>13:00</option>
+                                    <option>14:00</option>
+                                    <option>19:00</option>
+                                    <option>20:00</option>
+                                    <option>21:00</option>
+                                    <option>22:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-pizza-brown mb-2">Número de Personas</label>
+                            <div class="flex gap-3">
+                                <button type="button" class="people-btn w-12 h-12 rounded-xl border-2 border-gray-200 text-pizza-brown font-semibold hover:border-pizza-red hover:bg-pizza-red hover:text-white transition-all" data-people="1">1</button>
+                                <button type="button" class="people-btn w-12 h-12 rounded-xl border-2 border-pizza-red bg-pizza-red text-white font-semibold transition-all" data-people="2">2</button>
+                                <button type="button" class="people-btn w-12 h-12 rounded-xl border-2 border-gray-200 text-pizza-brown font-semibold hover:border-pizza-red hover:bg-pizza-red hover:text-white transition-all" data-people="3">3</button>
+                                <button type="button" class="people-btn w-12 h-12 rounded-xl border-2 border-gray-200 text-pizza-brown font-semibold hover:border-pizza-red hover:bg-pizza-red hover:text-white transition-all" data-people="4">4</button>
+                                <button type="button" class="people-btn w-12 h-12 rounded-xl border-2 border-gray-200 text-pizza-brown font-semibold hover:border-pizza-red hover:bg-pizza-red hover:text-white transition-all" data-people="5+">5+</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-pizza-brown mb-2">Notas Especiales</label>
+                            <textarea rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pizza-red focus:ring-2 focus:ring-pizza-red/20 outline-none transition-all resize-none" placeholder="Alergias, ocasión especial, preferencias..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-pizza-red text-white py-4 rounded-xl font-bold text-lg hover:bg-pizza-red-dark transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                            Reservar Mesa
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pizza-brown text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-4 gap-10">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-pizza-red rounded-full flex items-center justify-center">
+                            <span class="text-2xl">🍕</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Bella Napoli</h3>
+                            <p class="text-pizza-yellow text-sm tracking-widest uppercase">Pizzería Artesanal</p>
+                        </div>
+                    </div>
+                    <p class="text-white/60 max-w-md leading-relaxed">
+                        Desde 2009, llevando la auténtica pizza napolitana a tu mesa. Masa fermentada 72 horas, ingredientes importados de Italia y mucho amor en cada pieza.
+                    </p>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-pizza-red transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-pizza-red transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-pizza-red transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-4 text-pizza-yellow">Enlaces</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-white/60 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#menu" class="text-white/60 hover:text-white transition-colors">Menú</a></li>
+                        <li><a href="#nosotros" class="text-white/60 hover:text-white transition-colors">Nosotros</a></li>
+                        <li><a href="#resenas" class="text-white/60 hover:text-white transition-colors">Reseñas</a></li>
+                        <li><a href="#contacto" class="text-white/60 hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-display font-bold text-lg mb-4 text-pizza-yellow">Contacto</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2 text-white/60">
+                            <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0"></i>
+                            Calle Italia 123, Centro
+                        </li>
+                        <li class="flex items-center gap-2 text-white/60">
+                            <i data-lucide="phone" class="w-4 h-4 flex-shrink-0"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="flex items-center gap-2 text-white/60">
+                            <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i>
+                            hola@bellanapoli.com
+                        </li>
+                        <li class="flex items-center gap-2 text-white/60">
+                            <i data-lucide="clock" class="w-4 h-4 flex-shrink-0"></i>
+                            Lun-Dom: 12:00 - 23:00
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-white/40 text-sm">© 2024 Bella Napoli. Todos los derechos reservados.</p>
+                <p class="text-white/40 text-sm">Hecho con ❤️ y 🍕</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-96 h-full bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b">
+            <h3 class="font-display text-2xl font-bold text-pizza-brown">Tu Pedido 🛒</h3>
+            <button id="closeCart" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-pizza-red hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+            <div id="emptyCart" class="flex flex-col items-center justify-center h-full text-center">
+                <span class="text-6xl mb-4">🍕</span>
+                <p class="text-pizza-brown-light text-lg">Tu carrito está vacío</p>
+                <p class="text-pizza-brown-light/60 text-sm mt-2">¡Agrega algo delicioso!</p>
+            </div>
+            <div id="cartItemsList" class="space-y-4 hidden"></div>
+        </div>
+        <div id="cartFooter" class="p-6 border-t bg-pizza-cream hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-pizza-brown-light font-medium">Total:</span>
+                <span id="cartTotal" class="font-display text-2xl font-bold text-pizza-red">$0.00</span>
+            </div>
+            <button id="checkoutBtn" class="w-full bg-pizza-red text-white py-4 rounded-xl font-bold text-lg hover:bg-pizza-red-dark transition-all shadow-lg flex items-center justify-center gap-2">
+                <i data-lucide="credit-card" class="w-5 h-5"></i>
+                Confirmar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[60] transform translate-y-24 opacity-0 transition-all duration-500 ease-out">
+        <div class="bg-pizza-brown text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="toastMessage">Pizza agregada al carrito</span>
+        </div>
+    </div>
+
+    <!-- Reservation Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-10 max-w-md mx-4 text-center transform scale-75 opacity-0 transition-all duration-500" id="modalContent">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="check-circle" class="w-10 h-10 text-green-500"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-pizza-brown mb-2">¡Reserva Confirmada!</h3>
+            <p class="text-pizza-brown-light mb-6">Te enviaremos un mensaje de confirmación. ¡Te esperamos!</p>
+            <button id="closeModal" class="bg-pizza-red text-white px-8 py-3 rounded-xl font-semibold hover:bg-pizza-red-dark transition-colors">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
